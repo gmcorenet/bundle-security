@@ -1,0 +1,31 @@
+security:
+  authentication:
+    login_path: /login
+    logout_path: /logout
+    check_path: /login_check
+    remember_me:
+      enabled: true
+      lifetime: 604800
+      secure: true
+  authorization:
+    default_access: deny
+    voters:
+      - role
+      - permission
+      - expression
+  firewall:
+    main:
+      pattern: ^/
+      anonymous: false
+      stateless: false
+      user_provider: database
+    api:
+      pattern: ^/api
+      stateless: true
+  user_provider:
+    entity_class: App\Entity\User
+    property: username
+  roles:
+    hierarchy:
+      ROLE_ADMIN: [ROLE_USER]
+      ROLE_ROOT: [ROLE_ADMIN]

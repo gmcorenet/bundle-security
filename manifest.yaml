@@ -1,0 +1,32 @@
+name: security-bundle
+package: gmcore/security-bundle
+module: github.com/gmcorenet/bundle-security
+version: 0.1.0
+description: GMCore authentication, authorization, and firewall bundle
+author:
+  name: Ignacio Perez
+  email: ipforner@gmail.com
+license: MIT
+provides:
+  - authentication
+  - authorization
+  - voters
+  - firewall
+  - user-provider
+requires:
+  go: ">=1.26"
+  sdk:
+    - gmcore-bundle
+    - gmcore-security
+    - gmcore-router
+    - gmcore-session
+bootstrap:
+  import: "github.com/gmcorenet/bundle-security"
+recipe:
+  file: recipe.yaml
+install:
+  config: config/packages
+install_notes:
+  - Add github.com/gmcorenet/bundle-security to go.mod
+  - Import _ "github.com/gmcorenet/bundle-security" for auto-registration
+  - Configure firewall rules in config/packages/security.yaml
